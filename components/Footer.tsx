@@ -1,48 +1,65 @@
-const SERVICES = ["Изработка на сайт", "Онлайн магазин", "Уеб приложения", "Мобилни приложения", "QR меню за заведение", "Музеи и туризъм"];
+"use client";
+
+import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 export function Footer() {
+  const dict = useDictionary();
+  const f = dict.footer;
+
   return (
     <footer className="footer">
       <div className="wrap foot-grid">
         <div className="foot-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/brand/tvoreo-logo-white.svg" alt="Tvoreo" width="159" height="57" loading="lazy" />
-          <p>Творим софтуер по мярка.</p>
+          <p>{f.tagline}</p>
         </div>
-        <nav aria-label="Услуги">
-          <p className="foot-h">Услуги</p>
-          <ul>{SERVICES.map((s) => <li key={s}><a href="#uslugi">{s}</a></li>)}</ul>
-        </nav>
-        <nav aria-label="Студио">
-          <p className="foot-h">Студио</p>
+        <nav aria-label={f.servicesNavAria}>
+          <p className="foot-h">{f.servicesTitle}</p>
           <ul>
-            <li><a href="#proekti">Проекти</a></li>
-            <li><a href="#proces">Как работим</a></li>
-            <li><a href="#ekip">За нас</a></li>
-            <li><a href="#ocenka">Оценител</a></li>
+            {f.services.map((s) => (
+              <li key={s}>
+                <a href="#uslugi">{s}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <nav aria-label={f.studioNavAria}>
+          <p className="foot-h">{f.studioTitle}</p>
+          <ul>
+            {f.studioLinks.map((l) => (
+              <li key={l.href}>
+                <a href={l.href}>{l.label}</a>
+              </li>
+            ))}
           </ul>
         </nav>
         <div>
-          <p className="foot-h">Фирма</p>
+          <p className="foot-h">{f.companyTitle}</p>
           <address>
-            <span className="ph-inline">[Име на фирмата]</span> · ЕИК <span className="ph-inline">[…]</span>
+            <span className="ph-inline">{f.companyNamePh}</span>
+            {dict.locale === "bg" ? " · ЕИК " : " · ID "}
+            <span className="ph-inline">{f.eikPh}</span>
             <br />
-            <span className="ph-inline">[Адрес]</span>, Русе, България
+            <span className="ph-inline">{f.addressPh}</span>, {f.cityLine}
             <br />
-            <span className="ph-inline">[Телефон]</span>
+            <span className="ph-inline">{f.phonePh}</span>
           </address>
           <p className="foot-social">
-            <span className="ph-inline">[LinkedIn]</span> <span className="ph-inline">[GitHub]</span> <span className="ph-inline">[Clutch]</span> <span className="ph-inline">[Google]</span>
+            <span className="ph-inline">[LinkedIn]</span> <span className="ph-inline">[GitHub]</span>{" "}
+            <span className="ph-inline">[Clutch]</span> <span className="ph-inline">[Google]</span>
           </p>
         </div>
       </div>
-      <div className="foot-giant" aria-hidden="true">Tvoreo</div>
+      <div className="foot-giant" aria-hidden="true">
+        Tvoreo
+      </div>
       <div className="wrap foot-bottom">
-        <p>© 2026 Tvoreo · Софтуерно студио · Русе</p>
+        <p>{f.copyright}</p>
         <p>
-          <span className="ph-inline">[Поверителност]</span> · <span className="ph-inline">[Бисквитки]</span>
+          <span className="ph-inline">{f.privacyPh}</span> · <span className="ph-inline">{f.cookiesPh}</span>
         </p>
-        <p className="foot-made">Направено с код, не с шаблон. Отвори конзолата ;)</p>
+        <p className="foot-made">{f.made}</p>
       </div>
     </footer>
   );

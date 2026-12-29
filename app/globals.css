@@ -535,6 +535,12 @@ html.js .dc:not(.dc-touched) { animation: dc-intro 1.5s var(--ease-io) .45s both
 .muted-s { color: #8EA2C8; font-size: 14px; }
 .case-s { width: 380px; }
 .case-s .case-media { position: relative; height: 270px; display: grid; place-items: center; background: radial-gradient(circle at 50% 120%, rgba(46,107,255,.35), transparent 60%), #10204A; border-bottom: 1px solid var(--line-d); }
+.shot-desk { width: 92%; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 28px 56px -24px rgba(0,0,0,.65); transform: perspective(1200px) rotateY(6deg) rotateX(1deg); transform-origin: center center; transition: transform .7s var(--ease); }
+.case-s:hover .shot-desk { transform: perspective(1200px) rotateY(0) rotateX(0); }
+.shot-desk img { width: 100%; height: auto; vertical-align: middle; }
+.shot-phone { width: 42%; max-width: 148px; border-radius: 24px; overflow: hidden; box-shadow: 0 0 0 4px #0A1630, 0 0 0 5px rgba(255,255,255,.16), 0 32px 56px -18px rgba(0,0,0,.75); transition: transform .7s var(--ease); }
+.case-s:hover .shot-phone { transform: translateY(-6px); }
+.shot-phone img { width: 100%; height: auto; vertical-align: middle; }
 .ph-tag-abs { position: absolute; left: 16px; top: 16px; background: rgba(10,22,48,.75); color: #A8C1FF; border-color: rgba(110,151,255,.55); }
 .case-end { width: 300px; justify-content: flex-end; padding: 34px; background: var(--blue); box-shadow: none; transition: background-color .3s, color .3s; }
 .case-end:hover { background: #fff; color: var(--navy); }
@@ -771,12 +777,9 @@ html.js .dc:not(.dc-touched) { animation: dc-intro 1.5s var(--ease-io) .45s both
 .team { background: var(--paper); }
 .team-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 20px; align-items: center; }
 .portrait { grid-column: 1 / span 5; position: relative; }
-.portrait-ph { aspect-ratio: 4 / 5; border-radius: 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 24px; color: var(--blue); font: 600 16px var(--display);
-  background: repeating-linear-gradient(-45deg, rgba(46,107,255,.06) 0 10px, transparent 10px 20px), linear-gradient(160deg, #EAF0FB, #DCE6F8);
-  outline: 1.5px dashed rgba(46,107,255,.55); outline-offset: -12px; transform: rotate(-2.5deg); transition: transform .8s var(--ease); }
-.portrait:hover .portrait-ph { transform: rotate(0); }
-.portrait-ph .mark { width: 34%; height: auto; opacity: .7; margin-bottom: 10px; }
-.portrait-ph small { font: 400 13px var(--body); color: var(--slate); }
+.portrait-frame { position: relative; aspect-ratio: 4 / 5; border-radius: 34px; overflow: hidden; transform: rotate(-2.5deg); transition: transform .8s var(--ease); }
+.portrait:hover .portrait-frame { transform: rotate(0); }
+.portrait-frame img { object-fit: cover; object-position: center top; }
 .portrait figcaption { position: absolute; right: -6%; bottom: 8%; display: flex; flex-direction: column; gap: 2px; padding: 16px 20px; border-radius: 18px; background: var(--navy); color: #fff; box-shadow: 0 30px 60px -30px rgba(19,41,75,.8); }
 .portrait figcaption b { font: 650 18px/1.2 var(--display); }
 .portrait figcaption span { font-size: 13.5px; color: #B6C3DB; }
@@ -815,6 +818,7 @@ html.js .dc:not(.dc-touched) { animation: dc-intro 1.5s var(--ease-io) .45s both
 .faq { background: var(--bg); border-top: 1px solid var(--line); }
 .faq-grid { display: grid; grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: 20px; }
 .faq-head { grid-column: 1 / span 4; position: sticky; top: 120px; align-self: start; }
+.faq-head .h2 .muted { margin-inline-start: 0.12em; }
 .faq-list { grid-column: 6 / span 7; border-top: 1px solid var(--line-2); }
 .qa { border-bottom: 1px solid var(--line-2); interpolate-size: allow-keywords; }
 .qa summary { list-style: none; display: grid; grid-template-columns: 44px 1fr 28px; gap: 12px; align-items: center; padding: 24px 0; cursor: pointer; }

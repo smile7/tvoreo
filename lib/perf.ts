@@ -25,6 +25,13 @@ export function readPerf(): PerfSnapshot | null {
   };
 }
 
+/* Показва милисекунди като секунди с един знак: 1234 → "1.2". */
+export function toSeconds(ms: number): string {
+  const s = ms / 1000;
+  const one = s.toFixed(1);
+  return one === "0.0" ? s.toFixed(2) : one;
+}
+
 export function onPerf(cb: (p: PerfSnapshot | null) => void) {
   const run = () => setTimeout(() => cb(readPerf()), 0);
   if (document.readyState === "complete") run();

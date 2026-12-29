@@ -1,6 +1,6 @@
 # Tvoreo — началната страница
 
-Next.js (App Router) + TypeScript + собствен CSS. Само начална страница (BG).
+Next.js (App Router) + TypeScript + собствен CSS. Начална страница на `/` (BG) и `/en` (EN).
 
 ## Пускане
     npm install
@@ -19,7 +19,7 @@ Next.js (App Router) + TypeScript + собствен CSS. Само началн�
 - Мета, Open Graph и Twitter карта (`app/opengraph-image.png`), canonical, hreflang bg-BG + x-default.
 - JSON-LD: ProfessionalService (с каталог услуги, без цени), WebSite, FAQPage.
 - `public/llms.txt`, `robots.txt`, `sitemap.xml`.
-- При английска версия на `/en`: добави `en` в `alternates.languages` (app/layout.tsx) и в `app/sitemap.ts`.
+- Английска версия: `/en` (преводите са в `lib/i18n/en.ts`, българските в `lib/i18n/bg.ts`).
 
 ## За попълване (в кода са с клас `ph-inline` / `ph-text` / `ph-tag`)
 Виж списъка в отчета; търси `ph-` в `components/`.

@@ -1,6 +1,23 @@
 import type { MetadataRoute } from "next";
 
-// Когато има английска версия на /en, добави alternates: { languages: { bg: "https://tvoreo.com/", en: "https://tvoreo.com/en" } }.
+const SITE = "https://tvoreo.com";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [{ url: "https://tvoreo.com/", lastModified: new Date(), changeFrequency: "monthly", priority: 1 }];
+  const lastModified = new Date();
+  return [
+    {
+      url: `${SITE}/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 1,
+      alternates: { languages: { bg: `${SITE}/`, en: `${SITE}/en` } },
+    },
+    {
+      url: `${SITE}/en`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 1,
+      alternates: { languages: { bg: `${SITE}/`, en: `${SITE}/en` } },
+    },
+  ];
 }

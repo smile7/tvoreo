@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/brand/:path*", headers: [{ key: "Cache-Control", value: DAY_CACHE }] },
       { source: "/work/:path*", headers: [{ key: "Cache-Control", value: DAY_CACHE }] },
+      { source: "/team/:path*", headers: [{ key: "Cache-Control", value: DAY_CACHE }] },
     ];
   },
 };

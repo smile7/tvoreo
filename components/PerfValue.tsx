@@ -1,10 +1,26 @@
 "use client";
 import { useEffect, useState } from "react";
-import { onPerf, type PerfSnapshot } from "@/lib/perf";
+import { onPerf, toSeconds, type PerfSnapshot } from "@/lib/perf";
 
 /* Показва една реална стойност от измерването на тази страница. */
-export function PerfValue({ field, fallback = "…" }: { field: keyof PerfSnapshot; fallback?: string }) {
+export function PerfValue({
+  field,
+  fallback = "…",
+  seconds = false,
+}: {
+  field: keyof PerfSnapshot;
+  fallback?: string;
+  seconds?: boolean;
+}) {
   const [v, setV] = useState<string>(fallback);
-  useEffect(() => onPerf((p) => p && setV(String(p[field]))), [field]);
+  useEffect(
+    () =>
+      onPerf((p) => {
+        if (!p) return;
+        const n = p[field];
+        setV(seconds && typeof n === "number" ? toSeconds(n) : String(n));
+      }),
+    [field, seconds],
+  );
   return <span className="perf-v">{v}</span>;
 }
