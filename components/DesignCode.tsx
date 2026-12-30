@@ -1,8 +1,10 @@
 "use client";
 import { useCallback, useRef, type ReactNode, type KeyboardEvent, type PointerEvent } from "react";
+import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 /* Подписът на сайта: плъзгач „Дизайн | Код“. Отгоре е дизайнът, отдолу е истинският код. */
 export function DesignCode({ design, code }: { design: ReactNode; code: ReactNode }) {
+  const t = useDictionary().designCode;
   const root = useRef<HTMLDivElement>(null);
   const handle = useRef<HTMLDivElement>(null);
   const drag = useRef(false);
@@ -14,8 +16,8 @@ export function DesignCode({ design, code }: { design: ReactNode; code: ReactNod
     el.style.setProperty("--split", `${v}%`);
     el.classList.add("dc-touched");
     handle.current?.setAttribute("aria-valuenow", String(Math.round(v)));
-    handle.current?.setAttribute("aria-valuetext", `Дизайн ${Math.round(v)}%, код ${100 - Math.round(v)}%`);
-  }, []);
+    handle.current?.setAttribute("aria-valuetext", `${t.design} ${Math.round(v)}%, ${t.code} ${100 - Math.round(v)}%`);
+  }, [t]);
 
   const current = () => {
     const el = root.current;
@@ -66,11 +68,11 @@ export function DesignCode({ design, code }: { design: ReactNode; code: ReactNod
         className="dc-handle"
         role="slider"
         tabIndex={0}
-        aria-label="Плъзгач Дизайн | Код: покажи кода зад дизайна"
+        aria-label={t.sliderAria}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={72}
-        data-cursor="Дръпни"
+        data-cursor={t.cursor}
         onPointerDown={onDown}
         onPointerMove={onMove}
         onPointerUp={onUp}
@@ -81,11 +83,11 @@ export function DesignCode({ design, code }: { design: ReactNode; code: ReactNod
         <span className="dc-grab" />
         <span className="dc-line" />
         <span className="dc-knob">
-          <span className="dc-k-l">Дизайн</span>
+          <span className="dc-k-l">{t.design}</span>
           <svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18">
             <path d="M9 6 3 12l6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="square" />
           </svg>
-          <span className="dc-k-r">Код</span>
+          <span className="dc-k-r">{t.code}</span>
         </span>
       </div>
     </div>

@@ -15,9 +15,6 @@ export function Process() {
           <h2 id="proc-title" className="h2" data-reveal>
             {p.title} <span className="muted">{p.titleMuted}</span>
           </h2>
-          <p className="sec-lede" data-reveal>
-            {p.lede}
-          </p>
         </div>
         <div className="steps" data-steps>
           <div className="steps-line" aria-hidden="true">
@@ -33,7 +30,6 @@ export function Process() {
                   <h3>{s.t}</h3>
                   <p>{s.d}</p>
                 </div>
-                <span className="step-m">{s.m}</span>
               </li>
             ))}
           </ol>

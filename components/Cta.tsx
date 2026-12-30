@@ -2,6 +2,7 @@
 
 import { QuickForm } from "./QuickForm";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
+import { EMAIL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 
 export function Cta() {
   const c = useDictionary().cta;
@@ -19,20 +20,28 @@ export function Cta() {
           <p className="sec-lede" data-reveal>
             {c.lede}
           </p>
-          <a className="btn btn-xl" href="#ocenka" data-magnetic data-estimate="" data-reveal>
-            <span>{c.primary}</span>
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-              <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
-            </svg>
-          </a>
+          <p className="cta-note" data-reveal>
+            {c.note}
+          </p>
+          <div className="cta-row" data-reveal>
+            <a className="btn btn-xl" href="#ocenka" data-magnetic data-estimate="">
+              <span>{c.primary}</span>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" />
+              </svg>
+            </a>
+            <a className="btn btn-xl btn-call" href={`tel:${PHONE_TEL}`} data-magnetic>
+              {c.call}
+            </a>
+          </div>
           <ul className="contacts" data-reveal>
             <li>
               <span>{c.phone}</span>
-              <span className="ph-inline">+359 883 472 597</span>
+              <span>{PHONE_DISPLAY}</span>
             </li>
             <li>
               <span>{c.email}</span>
-              <span className="ph-inline">office@tvoreo.com</span>
+              <span>{EMAIL}</span>
             </li>
           </ul>
         </div>

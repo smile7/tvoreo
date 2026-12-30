@@ -2,10 +2,6 @@
 
 import { useDictionary } from "@/components/i18n/LocaleProvider";
 
-function withPh(text: string) {
-  return text.split(/(\[[^\]]+\])/).map((p, i) => (p.startsWith("[") ? <span key={i} className="ph-inline">{p}</span> : p));
-}
-
 export function Faq() {
   const f = useDictionary().faq;
 
@@ -34,7 +30,7 @@ export function Faq() {
                 <span className="qa-x" aria-hidden="true" />
               </summary>
               <div className="qa-a">
-                <p>{withPh(item.a)}</p>
+                <p>{item.a}</p>
               </div>
             </details>
           ))}

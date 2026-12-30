@@ -41,10 +41,6 @@ function useDeferUntilVisible<T extends Element>() {
   return { ref: ref as RefObject<T>, load, priority };
 }
 
-function Ph({ children }: { children: React.ReactNode }) {
-  return <span className="ph-inline">{children}</span>;
-}
-
 const SHOTS: Record<string, { src: string; width: number; height: number; device: "desk" | "phone" }> = {
   museum: { src: "/work/museum-tablet.avif", width: 1024, height: 767, device: "desk" },
   food: { src: "/work/restaurant-desktop.avif", width: 1024, height: 576, device: "desk" },
@@ -127,37 +123,28 @@ export function Work() {
           </div>
           <div className="case-body">
             <p className="case-meta">
-              <span className="pill pill-a">{w.featuredPill}</span> {w.featuredMeta} <Ph>{w.phYear}</Ph>
+              <span className="pill pill-a">{w.featuredPill}</span> {w.featuredMeta} {w.featuredYear}
             </p>
             <h3>{w.featuredTitle}</h3>
             <p>{w.featuredText}</p>
             <dl className="case-kpi">
               <div>
                 <dt>{w.kpiRegistrations}</dt>
-                <dd>
-                  <Ph>300+</Ph>
-                </dd>
+                <dd>300+</dd>
               </div>
               <div>
                 <dt>{w.kpiEvents}</dt>
-                <dd>
-                  <Ph>150+</Ph>
-                </dd>
+                <dd>150+</dd>
               </div>
               <div>
                 <dt>{w.kpiVisits}</dt>
-                <dd>
-                  <Ph>7000+</Ph>
-                </dd>
+                <dd>7000+</dd>
               </div>
             </dl>
             <div className="case-links">
               <a href="https://all4ruse.com" target="_blank" rel="noopener" className="link-arrow">
                 all4ruse.com <span aria-hidden="true">↗</span>
               </a>
-              <span className="muted-s">
-                {w.caseStudySoon} <Ph>{w.phSoon}</Ph>
-              </span>
             </div>
           </div>
         </article>
@@ -166,7 +153,7 @@ export function Work() {
           const meta = SHOTS[o.k];
           const shot = meta && o.shotAlt ? { ...meta, alt: o.shotAlt } : null;
           return (
-            <article className="case case-s" key={o.k} data-cursor={w.cursorSoon}>
+            <article className="case case-s" key={o.k} data-cursor="">
               <div className="case-media">
                 {shot ? (
                   <ProjectShot shot={shot} />
@@ -177,11 +164,9 @@ export function Work() {
                 )}
               </div>
               <div className="case-body">
-                <p className="case-meta">
-                  {o.sector} · <Ph>{o.who}</Ph>
-                </p>
+                <p className="case-meta">{o.sector}</p>
                 <h3>{o.title}</h3>
-                <p className="ph-text">{o.text}</p>
+                <p>{o.text}</p>
               </div>
             </article>
           );

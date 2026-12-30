@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import { LangSwitch } from "./LangSwitch";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 export function MobileNav({ items }: { items: { href: string; label: string }[] }) {
@@ -38,6 +39,7 @@ export function MobileNav({ items }: { items: { href: string; label: string }[] 
         <a className="btn btn-primary" href={`${home}#ocenka`} onClick={() => setOpen(false)}>
           {dict.mobileNav.cta}
         </a>
+        <LangSwitch />
       </nav>
     </>
   );

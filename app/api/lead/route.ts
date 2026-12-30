@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
+import { getDictionary, isLocale } from "@/lib/i18n";
 
 // Приема запитвания от оценителя и кратката форма.
 // Доставка (нужна е настройка в Vercel → Environment Variables):
 //   RESEND_API_KEY + LEAD_TO (+ LEAD_FROM)  → имейл до екипа през Resend
 //   LEAD_WEBHOOK_URL                         → JSON към webhook (Slack, Make, Zapier, CRM)
-// Без настройка запитването НЕ се доставя никъде и отговорът е delivered: false.
+// Без настройка: на production връщаме грешка, за да не се губят запитвания; другаде отговорът е delivered: false.
 
 type Body = Record<string, unknown>;
 const s = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -23,17 +24,20 @@ export async function POST(req: Request) {
   try {
     b = (await req.json()) as Body;
   } catch {
-    return NextResponse.json({ ok: false, error: "Невалидна заявка." }, { status: 400 });
+    return NextResponse.json({ ok: false }, { status: 400 });
   }
   // Honeypot: ботовете попълват скритото поле. Отговаряме „ок“, без да правим нищо.
   if (s(b.company)) return NextResponse.json({ ok: true, delivered: false });
+
+  const locale = s(b.locale, 2);
+  const messages = getDictionary(isLocale(locale) ? locale : "bg").lead;
 
   const name = s(b.name, 120);
   const contact = s(b.contact, 200);
   const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const isPhone = (contact.match(/\d/g) || []).length >= 7;
   if (name.length < 2 || (!isMail && !isPhone))
-    return NextResponse.json({ ok: false, error: "Провери името и контакта." }, { status: 422 });
+    return NextResponse.json({ ok: false, error: messages.invalidError }, { status: 422 });
 
   const lead = {
     source: s(b.source, 20) || "estimator",
@@ -45,7 +49,6 @@ export async function POST(req: Request) {
     feats: Array.isArray(b.feats) ? b.feats.map((f) => s(f, 40)).slice(0, 20) : [],
     when: s(b.when, 40),
     budget: s(b.budget, 40),
-    tier: s(b.tier, 40),
     site: s(b.site, 300),
     note: s(b.note, 4000),
     at: new Date().toISOString(),
@@ -69,20 +72,24 @@ export async function POST(req: Request) {
           text,
         }),
       });
-      delivered = r.ok;
+      if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
+      delivered = true;
     } else if (process.env.LEAD_WEBHOOK_URL) {
       const r = await fetch(process.env.LEAD_WEBHOOK_URL, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ text: `Ново запитване (${lead.tag})\n${text}`, lead }),
       });
-      delivered = r.ok;
+      if (!r.ok) throw new Error(`Webhook ${r.status}`);
+      delivered = true;
+    } else if (process.env.VERCEL_ENV === "production") {
+      throw new Error("Липсва настройка за доставка: RESEND_API_KEY + LEAD_TO или LEAD_WEBHOOK_URL");
     } else {
       console.info("[tvoreo] Запитване (без настроена доставка):\n" + text);
     }
   } catch (e) {
     console.error("[tvoreo] Грешка при доставка на запитване", e);
-    return NextResponse.json({ ok: false, error: "Не успяхме да го изпратим. Пиши ни директно." }, { status: 502 });
+    return NextResponse.json({ ok: false, error: messages.deliveryError }, { status: 502 });
   }
 
   return NextResponse.json({ ok: true, delivered });

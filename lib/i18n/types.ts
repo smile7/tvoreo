@@ -21,22 +21,13 @@ export type ProjectCard = {
   k: string;
   sector: string;
   title: string;
-  who: string;
   text: string;
   shotAlt?: string;
 };
 
-export type TierDef = {
-  id: string;
-  n: string;
-  lead: string;
-  who: string;
-  gets: string[];
-  term: string;
-  featured?: boolean;
-  featuredLabel?: string;
-  cta: string;
-};
+export type ProofStat = { v: string; l: string; tag?: string };
+
+export type HelpItem = { type: string; text: string };
 
 export type Dictionary = {
   locale: Locale;
@@ -50,14 +41,11 @@ export type Dictionary = {
     description: string;
     keywords: string[];
     openGraph: { title: string; description: string; locale: string };
-    twitter: { title: string; description: string };
   };
   jsonLd: {
     slogan: string;
     description: string;
     offerCatalogName: string;
-    services: string[];
-    inLanguage: string;
   };
   nav: { href: string; label: string }[];
   header: {
@@ -82,17 +70,15 @@ export type Dictionary = {
     sub: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    callLead: string;
+    callLink: string;
     codeSnippet: string;
   };
+  designCode: { design: string; code: string; sliderAria: string; cursor: string };
   proof: {
     aria: string;
     marquee: string[];
-    years: string;
-    yearsTag: string;
-    projects: string;
-    projectsTag: string;
-    liveLoad: string;
-    liveTag: string;
+    stats: ProofStat[];
   };
   services: {
     kicker: string;
@@ -116,12 +102,9 @@ export type Dictionary = {
     kpiRegistrations: string;
     kpiEvents: string;
     kpiVisits: string;
-    caseStudySoon: string;
-    phYear: string;
-    phSoon: string;
+    featuredYear: string;
     screenPlaceholder: string;
     cursorView: string;
-    cursorSoon: string;
     allProjects: string;
     allCursor: string;
     featuredDesktopAlt: string;
@@ -142,7 +125,7 @@ export type Dictionary = {
     labTitle: string;
     labNote: string;
     metrics: {
-      load: string;
+      visible: string;
       ttfb: string;
       transfer: string;
       requests: string;
@@ -154,13 +137,13 @@ export type Dictionary = {
     kicker: string;
     title: string;
     titleMuted: string;
-    lede: string;
-    steps: { t: string; d: string; m: string }[];
+    steps: { t: string; d: string }[];
   };
   estimator: {
     kicker: string;
     title: string;
     titleAccent: string;
+    unsure: { lead: string; link: string; tail: string };
     lede: string;
     summaryTitle: string;
     shortLabels: string[];
@@ -201,12 +184,12 @@ export type Dictionary = {
     doneReset: string;
     demoNote: string;
   };
-  tiers: {
+  help: {
     kicker: string;
     title: string;
     titleMuted: string;
-    tiers: TierDef[];
-    note: string;
+    cursor: string;
+    items: HelpItem[];
   };
   team: {
     name: string;
@@ -214,8 +197,7 @@ export type Dictionary = {
     kicker: string;
     title: string;
     titleMuted: string;
-    bio1: string;
-    quote: string;
+    paragraphs: string[];
   };
   reviews: {
     kicker: string;
@@ -235,7 +217,9 @@ export type Dictionary = {
     title: string;
     titleAccent: string;
     lede: string;
+    note: string;
     primary: string;
+    call: string;
     phone: string;
     email: string;
     quickHeading: string;
@@ -283,8 +267,12 @@ export type Dictionary = {
     fromCache: string;
     footnote: string;
   };
+  notFound: { title: string; text: string; home: string };
+  consoleNote: string;
   lead: {
     networkError: string;
     genericError: string;
+    invalidError: string;
+    deliveryError: string;
   };
 };

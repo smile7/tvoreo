@@ -28,7 +28,7 @@ export function WhyCode() {
   }, []);
 
   const metrics = [
-    { l: w.metrics.load, v: p ? toSeconds(p.load) : "…", u: "s" },
+    { l: w.metrics.visible, v: p ? toSeconds(p.visible) : "…", u: "s" },
     { l: w.metrics.ttfb, v: p ? `${p.ttfb}` : "…", u: "ms" },
     { l: w.metrics.transfer, v: p ? (p.cached ? w.metrics.cached : `${p.kb}`) : "…", u: p && !p.cached ? "KB" : "" },
     { l: w.metrics.requests, v: p ? `${p.requests}` : "…", u: "" },
@@ -79,7 +79,7 @@ export function WhyCode() {
             <span className="live-tag">
               <span className="dot" aria-hidden="true" /> {w.liveTag}
             </span>
-            <span className="lab-src">PerformanceNavigationTiming</span>
+            <span className="lab-src">Performance API</span>
           </div>
           <p className="lab-title">{w.labTitle}</p>
           <ul className="lab-list">

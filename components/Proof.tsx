@@ -1,6 +1,5 @@
 "use client";
 
-import { PerfValue } from "./PerfValue";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 export function Proof() {
@@ -25,35 +24,13 @@ export function Proof() {
         </div>
       </div>
       <div className="wrap stats">
-        <div className="stat" data-reveal>
-          <p className="stat-v">
-            <span className="ph-inline">10</span>
-          </p>
-          <p className="stat-l">{p.years}</p>
-          <span className="ph-tag">{p.yearsTag}</span>
-        </div>
-        <div className="stat" data-reveal>
-          <p className="stat-v">
-            <span className="ph-inline">100+</span>
-          </p>
-          <p className="stat-l">{p.projects}</p>
-          <span className="ph-tag">{p.projectsTag}</span>
-        </div>
-        <div className="stat" data-reveal>
-          <p className="stat-v"></p>
-          <p className="stat-l">{p.projects}</p>
-          <span className="ph-tag">{p.projectsTag}</span>
-        </div>
-        <div className="stat stat-live" data-reveal>
-          <p className="stat-v">
-            <PerfValue field="load" seconds />
-            <small>s</small>
-          </p>
-          <p className="stat-l">{p.liveLoad}</p>
-          <span className="live-tag">
-            <span className="dot" aria-hidden="true" /> {p.liveTag}
-          </span>
-        </div>
+        {p.stats.map((s) => (
+          <div key={s.l} className="stat" data-reveal>
+            <p className="stat-v">{s.v}</p>
+            <p className="stat-l">{s.l}</p>
+            {s.tag && <span className="stat-tag">{s.tag}</span>}
+          </div>
+        ))}
       </div>
     </section>
   );

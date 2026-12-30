@@ -3,6 +3,7 @@
 import { DesignCode } from "./DesignCode";
 import { Mark, MarkBlueprint } from "./Mark";
 import { CodeLines } from "@/lib/highlight";
+import { PHONE_TEL } from "@/lib/contact";
 import { PerfValue } from "./PerfValue";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
 
@@ -15,7 +16,7 @@ export function Hero() {
       <div className="eyebrow">
         <p>{h.studio}</p>
         <p className="live-pill">
-          <span className="dot" aria-hidden="true" /> {h.loadPrefix} <PerfValue field="load" seconds /> {h.loadSuffix}
+          <span className="dot" aria-hidden="true" /> {h.loadPrefix} <PerfValue field="visible" seconds /> {h.loadSuffix}
         </p>
       </div>
       <h1 id="hero-title" className="hero-title">
@@ -46,6 +47,9 @@ export function Hero() {
             {h.ctaSecondary}
           </a>
         </div>
+        <p className="hero-call">
+          {h.callLead} <a href={`tel:${PHONE_TEL}`}>{h.callLink}</a>
+        </p>
       </div>
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-glow" />
@@ -68,9 +72,9 @@ export function Hero() {
         <MarkBlueprint />
       </div>
       <div className="ed-term">
-        <span className="c-com">$</span> performance.getEntriesByType(&quot;navigation&quot;)
+        <span className="c-com">$</span> performance.getEntries()
         <br />
-        <span className="ok">✓</span> loadEventEnd: <PerfValue field="load" seconds /> s · TTFB <PerfValue field="ttfb" /> ms
+        <span className="ok">✓</span> visible: <PerfValue field="visible" seconds /> s · TTFB <PerfValue field="ttfb" /> ms
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import { Work } from "@/components/Work";
 import { WhyCode } from "@/components/WhyCode";
 import { Process } from "@/components/Process";
 import { Estimator } from "@/components/Estimator";
-import { Tiers } from "@/components/Tiers";
+import { Help } from "@/components/Help";
 import { Team } from "@/components/Team";
 import { Reviews } from "@/components/Reviews";
 import { Faq } from "@/components/Faq";
@@ -16,52 +16,12 @@ import { LoadBadge } from "@/components/LoadBadge";
 import { Interactions } from "@/components/Interactions";
 import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 import { getDictionary, type Locale } from "@/lib/i18n";
+import { homeJsonLd } from "@/lib/structured-data";
 
 export function HomePage({ locale }: { locale: Locale }) {
   const dict = getDictionary(locale);
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "ProfessionalService",
-        "@id": "https://tvoreo.com/#studio",
-        name: "Tvoreo",
-        alternateName: locale === "bg" ? "Творео" : "Tvoreo",
-        slogan: dict.jsonLd.slogan,
-        description: dict.jsonLd.description,
-        url: "https://tvoreo.com",
-        logo: "https://tvoreo.com/brand/tvoreo-logo.svg",
-        founder: { "@type": "Person", name: locale === "bg" ? "Силвена Митева" : "Silvena Miteva" },
-        address: { "@type": "PostalAddress", addressLocality: "Ruse", addressCountry: "BG" },
-        areaServed: ["BG", "EU"],
-        knowsLanguage: ["bg", "en"],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: dict.jsonLd.offerCatalogName,
-          itemListElement: dict.jsonLd.services.map((name) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name },
-          })),
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `https://tvoreo.com${dict.path === "/" ? "" : dict.path}#website`,
-        url: `https://tvoreo.com${dict.path === "/" ? "" : dict.path}`,
-        name: "Tvoreo",
-        inLanguage: dict.jsonLd.inLanguage,
-        publisher: { "@id": "https://tvoreo.com/#studio" },
-      },
-      {
-        "@type": "FAQPage",
-        mainEntity: dict.faq.items.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      },
-    ],
-  };
+  // "<" се екранира, за да не може текст от речника да затвори script тага.
+  const jsonLd = JSON.stringify(homeJsonLd(locale)).replace(/</g, "\\u003c");
 
   return (
     <LocaleProvider dict={dict}>
@@ -75,7 +35,7 @@ export function HomePage({ locale }: { locale: Locale }) {
         <WhyCode />
         <Process />
         <Estimator />
-        <Tiers />
+        <Help />
         <Team />
         <Reviews />
         <Faq />
@@ -84,7 +44,7 @@ export function HomePage({ locale }: { locale: Locale }) {
       <Footer />
       <LoadBadge />
       <Interactions />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
     </LocaleProvider>
   );
 }

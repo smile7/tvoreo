@@ -1,36 +1,23 @@
 import type { MetadataRoute } from "next";
+import { languageAlternates, pageUrl, type PageKey } from "@/lib/seo";
 
-const SITE = "https://tvoreo.com";
-
-const LEGAL = [
-  { path: "/usloviya", priority: 0.3 },
-  { path: "/poveritelnost", priority: 0.3 },
-  { path: "/en/terms", priority: 0.3 },
-  { path: "/en/privacy", priority: 0.3 },
-] as const;
+const LOCALES = ["bg", "en"] as const;
+const LEGAL_PAGES: PageKey[] = ["terms", "privacy"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Картата се генерира при build, т.е. датата е на последното публикуване.
   const lastModified = new Date();
   return [
-    {
-      url: `${SITE}/`,
+    ...LOCALES.map((locale) => ({
+      url: pageUrl("home", locale),
       lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-      alternates: { languages: { bg: `${SITE}/`, en: `${SITE}/en` } },
-    },
-    {
-      url: `${SITE}/en`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-      alternates: { languages: { bg: `${SITE}/`, en: `${SITE}/en` } },
-    },
-    ...LEGAL.map(({ path, priority }) => ({
-      url: `${SITE}${path}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority,
+      alternates: { languages: languageAlternates("home") },
     })),
+    ...LEGAL_PAGES.flatMap((page) =>
+      LOCALES.map((locale) => ({
+        url: pageUrl(page, locale),
+        alternates: { languages: languageAlternates(page) },
+      })),
+    ),
   ];
 }

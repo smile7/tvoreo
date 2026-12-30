@@ -17,7 +17,6 @@ export function Estimator() {
   const [feats, setFeats] = useState<string[]>([]);
   const [when, setWhen] = useState("");
   const [budget, setBudget] = useState("");
-  const [tier, setTier] = useState("");
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [site, setSite] = useState("");
@@ -32,15 +31,9 @@ export function Estimator() {
 
   useEffect(() => {
     const on = (ev: Event) => {
-      const d = (ev as CustomEvent<{ type?: string; tier?: string }>).detail || {};
+      const d = (ev as CustomEvent<{ type?: string }>).detail || {};
       if (status === "done") return;
-      if (d.tier) {
-        setTier(d.tier);
-        setSize(d.tier === "start" ? "s" : d.tier === "business" ? "m" : "l");
-        if (d.tier === "business") setType((t) => t || "site");
-        if (d.tier === "product") setType((t) => t || "webapp");
-        setStep(d.tier === "start" ? 0 : 2);
-      } else if (d.type) {
+      if (d.type) {
         setType(d.type);
         setStep(1);
       }
@@ -83,7 +76,7 @@ export function Estimator() {
     setStatus("sending");
     setSendErr("");
     const r = await sendLead(
-      { source: "estimator", type, size, feats, when, budget, tier, name, contact, site, note, company: hp, locale: dict.locale },
+      { source: "estimator", type, size, feats, when, budget, name, contact, site, note, company: hp, locale: dict.locale },
       dict.lead,
     );
     if (!r.ok) {
@@ -102,7 +95,6 @@ export function Estimator() {
     setFeats([]);
     setWhen("");
     setBudget("");
-    setTier("");
     setName("");
     setContact("");
     setSite("");
@@ -163,6 +155,9 @@ export function Estimator() {
           <h2 id="est-title" className="h2" data-reveal>
             {e.title} <span className="accent-d">{e.titleAccent}</span>
           </h2>
+          <p className="est-unsure" data-reveal>
+            {e.unsure.lead} <a href="#kontakt">{e.unsure.link}</a> {e.unsure.tail}
+          </p>
           <p className="sec-lede" data-reveal>
             {e.lede}
           </p>

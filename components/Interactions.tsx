@@ -1,9 +1,12 @@
 "use client";
 import { useEffect } from "react";
+import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 /* Всички „живи“ детайли на едно място: поява при скрол, курсор, магнитни бутони,
    spotlight, скоби, следящи курсора, линия на процеса, връзка към оценителя. */
 export function Interactions() {
+  const { consoleNote } = useDictionary();
+
   useEffect(() => {
     const html = document.documentElement;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,11 +29,10 @@ export function Interactions() {
 
     /* 2. Бутони, които отварят оценителя с избран отговор */
     const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element).closest("[data-estimate],[data-estimate-tier]");
+      const a = (e.target as Element).closest("[data-estimate]");
       if (!a) return;
       const type = a.getAttribute("data-estimate") || undefined;
-      const tier = a.getAttribute("data-estimate-tier") || undefined;
-      window.dispatchEvent(new CustomEvent("tvoreo:estimate", { detail: { type, tier } }));
+      window.dispatchEvent(new CustomEvent("tvoreo:estimate", { detail: { type } }));
     };
     document.addEventListener("click", onClick);
     cleanups.push(() => document.removeEventListener("click", onClick));
@@ -140,7 +142,7 @@ export function Interactions() {
 
     /* 5. Пасхалка за програмисти */
     console.log(
-      "%c‹T› Tvoreo%c\nЧетеш кода? Харесваме те.\nТворим софтуер по мярка → #ocenka",
+      `%c‹T› Tvoreo%c\n${consoleNote}`,
       "font:700 20px/1.4 sans-serif;color:#2E6BFF",
       "font:14px/1.6 monospace;color:#5B6B80",
     );
@@ -149,7 +151,7 @@ export function Interactions() {
       cleanups.forEach((c) => c());
       cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [consoleNote]);
 
   return null;
 }
