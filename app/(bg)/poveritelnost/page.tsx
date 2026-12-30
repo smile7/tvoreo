@@ -1,14 +1,13 @@
-import { LegalPage, legalMetadata } from "@/components/LegalPage";
+import { LegalPage } from "@/components/LegalPage";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata = legalMetadata({
+export const metadata = pageMetadata({
   locale: "bg",
-  path: "/poveritelnost",
+  page: "privacy",
   title: "Политика за поверителност | Tvoreo",
   description: "Как Tvoreo обработва лични данни при посещение на tvoreo.com и изпращане на запитвания.",
 });
 
 export default function Page() {
-  return (
-    <LegalPage locale="bg" file="bg-poveritelnost.md" path="/poveritelnost" otherPath="/en/privacy" homePath="/" />
-  );
+  return <LegalPage locale="bg" page="privacy" file="bg-poveritelnost.md" />;
 }

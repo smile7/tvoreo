@@ -1,11 +1,12 @@
 "use client";
 
+import { LangSwitch } from "./LangSwitch";
 import { MobileNav } from "./MobileNav";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 export function Header() {
   const dict = useDictionary();
-  const { nav, header, locale, path, otherPath, homePath } = dict;
+  const { nav, header, homePath } = dict;
   const home = homePath;
 
   return (
@@ -28,14 +29,7 @@ export function Header() {
           </ul>
         </nav>
         <div className="hdr-end">
-          <div className="lang" role="group" aria-label={header.langAria}>
-            <a href={path} aria-current={locale === "bg" ? "true" : undefined} lang="bg">
-              BG
-            </a>
-            <a href={otherPath} aria-current={locale === "en" ? "true" : undefined} lang="en">
-              EN
-            </a>
-          </div>
+          <LangSwitch />
           <a className="btn btn-primary btn-sm" href={`${home}#ocenka`} data-magnetic data-estimate="">
             {header.cta}
           </a>

@@ -30,7 +30,7 @@ export function LoadBadge() {
       <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="lb-more" data-cursor={lb.cursor}>
         <span className="dot" aria-hidden="true" />
         <span className="lb-txt">
-          {lb.loaded} <b>{toSeconds(p.load)} s</b>
+          {lb.loaded} <b>{toSeconds(p.visible)} s</b>
         </span>
       </button>
       <div id="lb-more" className="lb-more" hidden={!open}>

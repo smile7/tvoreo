@@ -1,13 +1,11 @@
 "use client";
 
 import { useDictionary } from "@/components/i18n/LocaleProvider";
+import { EMAIL, GITHUB_URL, LINKEDIN_URL, PHONE_DISPLAY, PHONE_TEL } from "@/lib/contact";
 
-const EMAIL = "office@tvoreo.com";
-const PHONE_DISPLAY = "+359 883 472 597";
-const PHONE_TEL = "+359883472597";
 const SOCIAL = [
-  { href: "https://www.linkedin.com/in/silvena-miteva-588284106/", label: "LinkedIn" },
-  { href: "https://github.com/smile7/", label: "GitHub" },
+  { href: LINKEDIN_URL, label: "LinkedIn" },
+  { href: GITHUB_URL, label: "GitHub" },
 ] as const;
 
 export function Footer() {

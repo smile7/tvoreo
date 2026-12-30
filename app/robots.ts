@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
+import { robotsTxtRules } from "@/lib/search-indexing";
+import { SITE_URL } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  const live = process.env.TVOREO_INDEX === "1";
   return {
-    rules: live ? { userAgent: "*", allow: "/" } : { userAgent: "*", disallow: "/" },
-    sitemap: "https://tvoreo.com/sitemap.xml",
+    rules: robotsTxtRules(),
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

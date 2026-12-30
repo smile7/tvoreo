@@ -4,11 +4,11 @@ Last updated: 30 December 2026
 
 ## 1. Who operates the website
 
-The website tvoreo.com is operated by **ЕС ТИ ЕС 2017**, which works under the name **Tvoreo (Творео)**. The studio is based in Ruse, Bulgaria, and was founded by Silvena Miteva.
+The website tvoreo.com is operated by **ES TI ES 2017**, which works under the name **Tvoreo (Творео)**. The studio is based in Ruse, Bulgaria, and was founded by Silvena Miteva.
 
-- **Name:** ЕС ТИ ЕС 2017
+- **Name:** ES TI ES 2017 (registered in Bulgarian as ЕС ТИ ЕС 2017)
 - **UIC (ЕИК):** 204412131, registered in the Commercial Register and Register of Non-Profit Legal Entities maintained by the Bulgarian Registry Agency
-- **Registered office and management address:** гр. Русе, пл. Оборище 4, вх. 2
+- **Registered office and management address:** 4 Oborishte Sq., entrance 2, Ruse, Bulgaria (гр. Русе, пл. Оборище 4, вх. 2)
 - **Email:** [office@tvoreo.com](mailto:office@tvoreo.com)
 - **Phone:** +359 883 472 597
 - **VAT:** not registered for VAT

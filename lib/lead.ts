@@ -10,7 +10,6 @@ export type LeadPayload = {
   feats?: string[];
   when?: string;
   budget?: string;
-  tier?: string;
   site?: string;
   note?: string;
   company?: string; // honeypot: истински хора не го виждат
@@ -23,12 +22,7 @@ export type LeadMessages = {
 
 export type LeadResult = { ok: boolean; delivered?: boolean; error?: string };
 
-const defaultMsgs: LeadMessages = {
-  networkError: "Няма връзка. Провери интернета и опитай пак.",
-  genericError: "Нещо се обърка. Опитай пак.",
-};
-
-export async function sendLead(p: LeadPayload, msgs: LeadMessages = defaultMsgs): Promise<LeadResult> {
+export async function sendLead(p: LeadPayload, msgs: LeadMessages): Promise<LeadResult> {
   try {
     const r = await fetch("/api/lead", {
       method: "POST",

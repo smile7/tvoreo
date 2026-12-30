@@ -1,5 +1,5 @@
 export type PerfSnapshot = {
-  load: number;
+  visible: number;
   ttfb: number;
   dom: number;
   kb: number;
@@ -7,8 +7,25 @@ export type PerfSnapshot = {
   cached: boolean;
 };
 
-/* Реални измервания от браузъра (Navigation + Resource Timing API). Нищо не е измислено. */
-export function readPerf(): PerfSnapshot | null {
+const openedInBackground = typeof document !== "undefined" && document.visibilityState === "hidden";
+
+function onFirstPaint(cb: (ms: number | null) => void) {
+  const supported =
+    typeof PerformanceObserver !== "undefined" && PerformanceObserver.supportedEntryTypes?.includes("paint");
+  if (openedInBackground || !supported) {
+    cb(null);
+    return;
+  }
+  const po = new PerformanceObserver((list) => {
+    const fcp = list.getEntriesByName("first-contentful-paint")[0];
+    if (!fcp) return;
+    po.disconnect();
+    cb(fcp.startTime);
+  });
+  po.observe({ type: "paint", buffered: true });
+}
+
+function readPerf(firstPaint: number | null): PerfSnapshot | null {
   if (typeof performance === "undefined") return null;
   const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
   if (!nav || !nav.loadEventEnd) return null;
@@ -16,7 +33,7 @@ export function readPerf(): PerfSnapshot | null {
   const bytes = (nav.transferSize || 0) + res.reduce((s, r) => s + (r.transferSize || 0), 0);
   const encoded = (nav.encodedBodySize || 0) + res.reduce((s, r) => s + (r.encodedBodySize || 0), 0);
   return {
-    load: Math.max(1, Math.round(nav.loadEventEnd - nav.startTime)),
+    visible: Math.max(1, Math.round(firstPaint ?? nav.loadEventEnd - nav.startTime)),
     ttfb: Math.max(0, Math.round(nav.responseStart - nav.startTime)),
     dom: Math.round(nav.domContentLoadedEventEnd - nav.startTime),
     kb: Math.round((bytes || encoded) / 1024),
@@ -33,7 +50,7 @@ export function toSeconds(ms: number): string {
 }
 
 export function onPerf(cb: (p: PerfSnapshot | null) => void) {
-  const run = () => setTimeout(() => cb(readPerf()), 0);
+  const run = () => setTimeout(() => onFirstPaint((ms) => cb(readPerf(ms))), 0);
   if (document.readyState === "complete") run();
   else window.addEventListener("load", run, { once: true });
 }
