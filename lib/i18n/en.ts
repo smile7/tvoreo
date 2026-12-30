@@ -6,6 +6,7 @@ export const en: Dictionary = {
   path: "/en",
   otherLocale: "bg",
   otherPath: "/",
+  homePath: "/en",
   meta: {
     title: "Tvoreo — custom software studio in Ruse, Bulgaria | Websites & apps",
     description:
@@ -435,9 +436,26 @@ export function Hero() {
     kicker: "08 — Reviews",
     title: "What clients",
     titleMuted: "say.",
-    placeholderQuoteTemplate: "[Real review #{n} from a client.",
-    placeholderName: "[Name and role]",
-    placeholderMeta: "[or initials and sector]",
+    items: [
+      {
+        quote:
+          "Working with Silvena was a pleasure from start to finish. Early on she traveled nearly 200 km to meet us in person and understand our needs better. Communication was easy, we were on the same page quickly, and throughout the process we felt professionalism, commitment, and a personal stake in the project. We would gladly work with her again.",
+        name: "Client",
+        meta: "Museum",
+      },
+      {
+        quote:
+          "We trusted Tvoreo with two projects and were very happy with the quality of delivery and communication throughout. Everything was delivered on the agreed timeline and to our requirements. A reliable partner.",
+        name: "Client",
+        meta: "Hospitality",
+      },
+      {
+        quote:
+          "I love how easy All4Ruse is to use. Everything is organized — I find the events I care about quickly without hunting across a dozen sites. It works great on my phone too. You can tell it was built with the people who use it in mind.",
+        name: "All4Ruse",
+        meta: "Platform user",
+      },
+    ],
   },
   faq: {
     kicker: "09 — FAQ",
@@ -482,29 +500,33 @@ export function Hero() {
     thanksDetail: "We will reply personally within 24 hours on business days.",
     demoNote: "Demo mode: delivery is not configured yet, nothing was sent.",
   },
+  formPrivacy: {
+    lead: "We will use your data to reply to your inquiry and prepare an estimate. The data controller is",
+    middle: "To learn how long we keep your data, which providers we work with and what your rights are, read our",
+    privacyHref: "/en/privacy",
+    privacyLabel: "Privacy Policy",
+  },
   footer: {
     tagline: "Software built to fit.",
-    servicesTitle: "Services",
-    services: ["Website development", "Online store", "Web applications", "Mobile apps", "QR menu for venues", "Museums & tourism"],
-    studioTitle: "Studio",
-    studioLinks: [
-      { href: "#proekti", label: "Work" },
-      { href: "#proces", label: "Process" },
-      { href: "#ekip", label: "About" },
+    pageTitle: "On this page",
+    pageLinks: [
       { href: "#ocenka", label: "Estimator" },
+      { href: "#kontakt", label: "Contact" },
+      { href: "#vaprosi", label: "FAQ" },
+      { href: "#uslugi", label: "Services" },
     ],
-    companyTitle: "Company",
-    companyNamePh: "[Company name]",
-    eikPh: "[…]",
-    addressPh: "[Address]",
-    phonePh: "[Phone]",
+    legalLinks: [
+      { href: "/en/terms", label: "Terms" },
+      { href: "/en/privacy", label: "Privacy" },
+    ],
+    contactTitle: "Get in touch",
     cityLine: "Ruse, Bulgaria",
+    cta: "Start a project",
     copyright: "© 2026 Tvoreo · Software studio · Ruse",
-    privacyPh: "[Privacy]",
-    cookiesPh: "[Cookies]",
     made: "Built with code, not a template. Open the console ;)",
-    servicesNavAria: "Services",
-    studioNavAria: "Studio",
+    pageNavAria: "Page sections",
+    contactNavAria: "Contact",
+    legalNavAria: "Legal",
   },
   loadBadge: {
     cursor: "Details",

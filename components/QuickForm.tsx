@@ -2,6 +2,7 @@
 import { useState, type FormEvent } from "react";
 import { sendLead } from "@/lib/lead";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
+import { FormPrivacyNotice } from "@/components/FormPrivacyNotice";
 
 export function QuickForm() {
   const dict = useDictionary();
@@ -73,6 +74,7 @@ export function QuickForm() {
           {err}
         </p>
       )}
+      <FormPrivacyNotice />
       <button className="btn btn-light field-w" type="submit" disabled={state === "sending"} data-magnetic>
         {state === "sending" ? <span className="spin" aria-label={q.sending} /> : q.submit}
       </button>

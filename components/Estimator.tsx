@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { sendLead } from "@/lib/lead";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
+import { FormPrivacyNotice } from "@/components/FormPrivacyNotice";
 import type { EstimatorOpt } from "@/lib/i18n/types";
 
 const label = (list: EstimatorOpt[], v: string) => list.find((o) => o.v === v)?.l ?? "";
@@ -21,7 +22,6 @@ export function Estimator() {
   const [contact, setContact] = useState("");
   const [site, setSite] = useState("");
   const [note, setNote] = useState("");
-  const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [delivered, setDelivered] = useState(true);
@@ -78,7 +78,6 @@ export function Estimator() {
     const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c);
     const isPhone = (c.match(/\d/g) || []).length >= 7;
     if (!isMail && !isPhone) err.contact = e.errors.contact;
-    if (!consent) err.consent = e.errors.consent;
     setErrors(err);
     if (Object.keys(err).length) return;
     setStatus("sending");
@@ -108,7 +107,6 @@ export function Estimator() {
     setContact("");
     setSite("");
     setNote("");
-    setConsent(false);
     setErrors({});
     setSendErr("");
     setStatus("idle");
@@ -288,12 +286,6 @@ export function Estimator() {
                       </label>
                       <textarea id="f-note" rows={3} value={note} onChange={(ev) => setNote(ev.target.value)} />
                     </div>
-                    <label className="consent field-w" data-on={consent}>
-                      <input type="checkbox" checked={consent} onChange={(ev) => setConsent(ev.target.checked)} aria-invalid={!!errors.consent} />
-                      <span className="chip-box" aria-hidden="true" />
-                      <span>{e.fields.consent}</span>
-                    </label>
-                    {errors.consent && <p className="err field-w">{errors.consent}</p>}
                     <div className="hp" aria-hidden="true">
                       <label htmlFor="f-company">{e.fields.companyHp}</label>
                       <input id="f-company" tabIndex={-1} autoComplete="off" value={hp} onChange={(ev) => setHp(ev.target.value)} />
@@ -307,6 +299,7 @@ export function Estimator() {
                 )}
               </fieldset>
 
+              {step === 5 && <FormPrivacyNotice />}
               <div className="est-nav">
                 <button type="button" className="btn-text" onClick={back} disabled={step === 0}>
                   {e.navBack}

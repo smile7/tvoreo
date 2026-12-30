@@ -19,19 +19,19 @@ export function Reviews() {
           </div>
         </div>
         <div className="rev-grid">
-          {[1, 2, 3].map((n) => (
-            <figure key={n} className="rev" data-reveal style={{ ["--i" as string]: n }}>
+          {r.items.map((item, i) => (
+            <figure key={i} className="rev" data-reveal style={{ ["--i" as string]: i + 1 }}>
               <span className="rev-q" aria-hidden="true">
                 "
               </span>
               <blockquote>
-                <p className="ph-text">{r.placeholderQuoteTemplate.replace("{n}", String(n))}</p>
+                <p>{item.quote}</p>
               </blockquote>
               <figcaption>
                 <span className="rev-av" aria-hidden="true" />
                 <span>
-                  <b className="ph-text">{r.placeholderName}</b>
-                  <small className="ph-text">{r.placeholderMeta}</small>
+                  <b>{item.name}</b>
+                  <small>{item.meta}</small>
                 </span>
               </figcaption>
             </figure>

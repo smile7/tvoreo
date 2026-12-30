@@ -2,6 +2,8 @@ export type Locale = "bg" | "en";
 
 export type FaqItem = { q: string; a: string };
 
+export type ReviewItem = { quote: string; name: string; meta: string };
+
 export type EstimatorOpt = { v: string; l: string; d?: string; i?: string };
 
 export type ServiceTile = {
@@ -39,9 +41,10 @@ export type TierDef = {
 export type Dictionary = {
   locale: Locale;
   htmlLang: string;
-  path: "/" | "/en";
+  path: string;
   otherLocale: Locale;
-  otherPath: "/" | "/en";
+  otherPath: string;
+  homePath: "/" | "/en";
   meta: {
     title: string;
     description: string;
@@ -218,9 +221,7 @@ export type Dictionary = {
     kicker: string;
     title: string;
     titleMuted: string;
-    placeholderQuoteTemplate: string;
-    placeholderName: string;
-    placeholderMeta: string;
+    items: ReviewItem[];
   };
   faq: {
     kicker: string;
@@ -252,24 +253,25 @@ export type Dictionary = {
     thanksDetail: string;
     demoNote: string;
   };
+  formPrivacy: {
+    lead: string;
+    middle: string;
+    privacyHref: string;
+    privacyLabel: string;
+  };
   footer: {
     tagline: string;
-    servicesTitle: string;
-    services: string[];
-    studioTitle: string;
-    studioLinks: { href: string; label: string }[];
-    companyTitle: string;
-    companyNamePh: string;
-    eikPh: string;
-    addressPh: string;
-    phonePh: string;
+    pageTitle: string;
+    pageLinks: { href: string; label: string }[];
+    legalLinks: { href: string; label: string }[];
+    contactTitle: string;
     cityLine: string;
+    cta: string;
     copyright: string;
-    privacyPh: string;
-    cookiesPh: string;
     made: string;
-    servicesNavAria: string;
-    studioNavAria: string;
+    pageNavAria: string;
+    contactNavAria: string;
+    legalNavAria: string;
   };
   loadBadge: {
     cursor: string;

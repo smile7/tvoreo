@@ -1,20 +1,57 @@
 "use client";
 
 import Image from "next/image";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { HScroll } from "./HScroll";
 import { useDictionary } from "@/components/i18n/LocaleProvider";
+
+function useDeferUntilVisible<T extends Element>() {
+  const ref = useRef<T>(null);
+  const [load, setLoad] = useState(false);
+  const [priority, setPriority] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    const inView = () => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth;
+    };
+
+    if (inView()) {
+      setLoad(true);
+      setPriority(true);
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "120px 20%" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return { ref: ref as RefObject<T>, load, priority };
+}
 
 function Ph({ children }: { children: React.ReactNode }) {
   return <span className="ph-inline">{children}</span>;
 }
 
 const SHOTS: Record<string, { src: string; width: number; height: number; device: "desk" | "phone" }> = {
-  museum: { src: "/work/muzei.webp", width: 1024, height: 767, device: "desk" },
-  food: { src: "/work/restorant.webp", width: 1024, height: 576, device: "desk" },
-  qr: { src: "/work/qr-menu.webp", width: 560, height: 1024, device: "phone" },
-  dentist: { src: "/work/rumident.webp", width: 1024, height: 576, device: "desk" },
-  manufacturing: { src: "/work/ostem.webp", width: 560, height: 1024, device: "phone" },
-  "online-store": { src: "/work/kralstvo.webp", width: 560, height: 1024, device: "phone" },
+  museum: { src: "/work/museum-tablet.avif", width: 1024, height: 767, device: "desk" },
+  food: { src: "/work/restaurant-desktop.avif", width: 1024, height: 576, device: "desk" },
+  qr: { src: "/work/restaurant-mobile.avif", width: 560, height: 1024, device: "phone" },
+  dentist: { src: "/work/rumi-dent-desktop.avif", width: 1600, height: 809, device: "desk" },
+  manufacturing: { src: "/work/stem-mobile.avif", width: 560, height: 1024, device: "phone" },
+  "online-store": { src: "/work/shahmatnoto-kralstvo-mobile.avif", width: 600, height: 1098, device: "phone" },
 };
 
 function ProjectShot({
@@ -22,20 +59,23 @@ function ProjectShot({
 }: {
   shot: { src: string; alt: string; width: number; height: number; device: "desk" | "phone" };
 }) {
+  const { ref, load, priority } = useDeferUntilVisible<HTMLDivElement>();
   const sizes =
     shot.device === "phone" ? "(min-width: 1024px) 160px, 42vw" : "(min-width: 1024px) 340px, 75vw";
-
-  if (shot.device === "phone") {
-    return (
-      <div className="shot-phone">
-        <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} />
-      </div>
-    );
-  }
+  const className = shot.device === "phone" ? "shot-phone" : "shot-desk";
 
   return (
-    <div className="shot-desk">
-      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} />
+    <div ref={ref} className={className}>
+      {load ? (
+        <Image
+          src={shot.src}
+          alt={shot.alt}
+          width={shot.width}
+          height={shot.height}
+          sizes={sizes}
+          priority={priority}
+        />
+      ) : null}
     </div>
   );
 }
@@ -66,20 +106,22 @@ export function Work() {
                 <span>all4ruse.com</span>
               </div>
               <Image
-                src="/work/all4ruse-desktop.webp"
+                src="/work/all4ruse-desktop.avif"
                 alt={w.featuredDesktopAlt}
                 width={1600}
                 height={1000}
                 sizes="(min-width: 1024px) 640px, 90vw"
+                loading="eager"
               />
             </div>
             <div className="frame-phone">
               <Image
-                src="/work/all4ruse-mobile.webp"
+                src="/work/all4ruse-mobile.avif"
                 alt={w.featuredMobileAlt}
                 width={520}
                 height={1125}
                 sizes="180px"
+                loading="eager"
               />
             </div>
           </div>
