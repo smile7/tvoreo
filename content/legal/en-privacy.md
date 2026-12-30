@@ -6,7 +6,7 @@ This page explains what personal data we process when you visit tvoreo.com or co
 
 ## 1. Who is responsible for your data
 
-The controller is **ES TI ES 2017** (registered in Bulgarian as ЕС ТИ ЕС 2017), UIC (ЕИК) **204412131**, with its registered office and management address at **4 Oborishte Sq., entrance 2, Ruse, Bulgaria** (гр. Русе, пл. Оборище 4, вх. 2), registered in the Commercial Register and Register of Non-Profit Legal Entities maintained by the Bulgarian Registry Agency. We operate under the name Tvoreo (Творео).
+The controller is **STS 2017** (registered in Bulgarian as ЕС ТИ ЕС 2017), UIC (ЕИК) **204412131**, with its registered office and management address at **4 Oborishte Sq., entrance 2, Ruse, Bulgaria** (гр. Русе, пл. Оборище 4, вх. 2), registered in the Commercial Register and Register of Non-Profit Legal Entities maintained by the Bulgarian Registry Agency. We operate under the name Tvoreo (Творео).
 
 - Email for all questions and requests about your personal data: [office@tvoreo.com](mailto:office@tvoreo.com)
 - Phone: +359 883 472 597
