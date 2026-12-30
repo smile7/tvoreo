@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
+import Script from "next/script";
 import localFont from "next/font/local";
 import { SiteAnalytics } from "@/components/SiteAnalytics";
 import "./globals.css";
@@ -26,8 +28,7 @@ export const metadata: Metadata = {
   title: "Tvoreo — софтуерно студио в Русе | Уебсайтове и приложения по поръчка",
   description:
     "Tvoreo проектира и програмира уебсайтове, приложения, онлайн магазини и QR системи за бизнеси в България и Европа. Без шаблони и без WordPress: чист код, премиум UX и скорост, която се усеща.",
-  // hreflang: когато се добави английската версия на /en, добави и en: "/en" тук и в sitemap.ts.
-  alternates: { canonical: "/", languages: { "bg-BG": "/", "x-default": "/" } },
+  alternates: { canonical: "/", languages: { "bg-BG": "/", en: "/en", "x-default": "/" } },
   applicationName: "Tvoreo",
   authors: [{ name: "Tvoreo" }],
   keywords: ["уебсайт по поръчка", "изработка на уебсайт Русе", "уеб дизайн", "онлайн магазин", "мобилно приложение", "QR меню", "софтуерно студио", "Next.js"],
@@ -56,16 +57,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = (await headers()).get("x-pathname") ?? "/";
+  const lang = pathname.startsWith("/en") ? "en" : "bg";
+
   return (
-    <html lang="bg" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
-      <head>
-        <script
-          // Позволява на анимациите за поява да скриват съдържание само когато има JS.
-          dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
-        />
-      </head>
+    <html lang={lang} className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
       <body>
+        <Script id="tvoreo-js-class" strategy="beforeInteractive">
+          {`document.documentElement.classList.add('js')`}
+        </Script>
         {children}
         <SiteAnalytics />
       </body>

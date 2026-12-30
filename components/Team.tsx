@@ -1,37 +1,52 @@
-import { Mark } from "./Mark";
+"use client";
+
+import Image from "next/image";
+import { useDictionary } from "@/components/i18n/LocaleProvider";
 
 export function Team() {
+  const t = useDictionary().team;
+
   return (
     <section className="team" id="ekip" aria-labelledby="team-title">
       <div className="wrap team-grid">
         <figure className="portrait" data-reveal>
-          <div className="portrait-ph">
-            <Mark />
-            <span>[Портрет на основателката]</span>
-            <small>Снимка от фотосесия · за попълване</small>
+          <div className="portrait-frame">
+            <Image
+              src="/team/silvena-miteva.jpg"
+              alt={t.name}
+              fill
+              sizes="(min-width: 960px) 38vw, min(440px, 92vw)"
+            />
           </div>
           <figcaption>
-            <b>Силвена Митева</b>
-            <span>Основател · програмист и предприемач</span>
+            <b>{t.name}</b>
+            <span>{t.role}</span>
           </figcaption>
         </figure>
         <div className="team-copy">
-          <p className="kicker" data-reveal>07 — Екипът</p>
+          <p className="kicker" data-reveal>
+            {t.kicker}
+          </p>
           <h2 id="team-title" className="h2" data-reveal>
-            Говориш директно <span className="muted">с хората, които пишат кода.</span>
+            {t.title} <span className="muted">{t.titleMuted}</span>
           </h2>
           <p className="team-text" data-reveal>
-            Tvoreo е основано от Силвена Митева, програмист и предприемач от Русе. От{" "}
-            <span className="ph-inline">[X]</span> години създаваме уебсайтове и софтуер, от{" "}
-            <span className="ph-inline">[пример]</span> до All4Ruse, платформата за събитията в града.
+            {t.bio1}
           </p>
           <p className="team-text" data-reveal>
-            Вярваме, че добрият софтуер се вижда в детайла: как зарежда, как се чете и как кара човек да натисне
-            „Поръчай“. За по-големите проекти работим с доказани специалисти, но ти винаги имаш един контакт.
+            &ldquo;{t.quote}&rdquo;
           </p>
           <ul className="team-links" data-reveal>
-            <li><a href="#ekip" className="link-arrow">GitHub <span className="ph-inline">[линк]</span></a></li>
-            <li><a href="#ekip" className="link-arrow">LinkedIn <span className="ph-inline">[линк]</span></a></li>
+            <li>
+              <a href="https://github.com/smile7/" target="_blank" rel="noopener" className="link-arrow">
+                <span className="ph-inline">Github</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/silvena-miteva-588284106/" target="_blank" rel="noopener" className="link-arrow">
+                <span className="ph-inline">Linkedin</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>

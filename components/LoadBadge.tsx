@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
-import { onPerf, type PerfSnapshot } from "@/lib/perf";
+import { onPerf, toSeconds, type PerfSnapshot } from "@/lib/perf";
+import { useDictionary } from "@/components/i18n/LocaleProvider";
 
-/* Значок на живо: „Тази страница зареди за X ms“, измерено от браузъра. */
 export function LoadBadge() {
+  const lb = useDictionary().loadBadge;
   const [p, setP] = useState<PerfSnapshot | null>(null);
   const [open, setOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -26,20 +27,32 @@ export function LoadBadge() {
   if (!p) return null;
   return (
     <div className="load-badge" data-open={open} data-hidden={hidden}>
-      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="lb-more" data-cursor="Детайли">
+      <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="lb-more" data-cursor={lb.cursor}>
         <span className="dot" aria-hidden="true" />
         <span className="lb-txt">
-          Тази страница зареди за <b>{p.load} ms</b>
+          {lb.loaded} <b>{toSeconds(p.load)} s</b>
         </span>
       </button>
       <div id="lb-more" className="lb-more" hidden={!open}>
         <dl>
-          <div><dt>Първи байт</dt><dd>{p.ttfb} ms</dd></div>
-          <div><dt>DOM готов</dt><dd>{p.dom} ms</dd></div>
-          <div><dt>Изтеглени</dt><dd>{p.cached ? "от кеша" : `${p.kb} KB`}</dd></div>
-          <div><dt>Заявки</dt><dd>{p.requests}</dd></div>
+          <div>
+            <dt>{lb.firstByte}</dt>
+            <dd>{p.ttfb} ms</dd>
+          </div>
+          <div>
+            <dt>{lb.domReady}</dt>
+            <dd>{p.dom} ms</dd>
+          </div>
+          <div>
+            <dt>{lb.transferred}</dt>
+            <dd>{p.cached ? lb.fromCache : `${p.kb} KB`}</dd>
+          </div>
+          <div>
+            <dt>{lb.requests}</dt>
+            <dd>{p.requests}</dd>
+          </div>
         </dl>
-        <p>Измерено от твоя браузър чрез Navigation Timing API.</p>
+        <p>{lb.footnote}</p>
       </div>
     </div>
   );
