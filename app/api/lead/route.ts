@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { getDictionary, isLocale } from "@/lib/i18n";
+import { getDictionary, isLocale, type Locale } from "@/lib/i18n";
+import type { EstimatorOpt } from "@/lib/i18n/types";
 
 // Приема запитвания от оценителя и кратката форма.
 // Доставка (нужна е настройка в Vercel → Environment Variables):
 //   RESEND_API_KEY + LEAD_TO (+ LEAD_FROM)  → имейл до екипа през Resend
 //   LEAD_WEBHOOK_URL                         → JSON към webhook (Slack, Make, Zapier, CRM)
 // Без настройка: на production връщаме грешка, за да не се губят запитвания; другаде отговорът е delivered: false.
+
+const DELIVERY_TIMEOUT_MS = 10_000;
 
 type Body = Record<string, unknown>;
 const s = (v: unknown, max = 2000) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -19,6 +22,49 @@ function tag(b: Body) {
   return "warm";
 }
 
+type Lead = {
+  source: string;
+  tag: string;
+  locale: Locale;
+  name: string;
+  contact: string;
+  type: string;
+  size: string;
+  feats: string[];
+  when: string;
+  budget: string;
+  site: string;
+  note: string;
+  at: string;
+};
+
+// Непознат код се показва както е дошъл, за да не се губи информация.
+const label = (list: EstimatorOpt[], v: string) => list.find((o) => o.v === v)?.l ?? v;
+
+// Текст за екипа: винаги на български, без празните полета.
+function leadText(lead: Lead) {
+  const e = getDictionary("bg").estimator;
+  const rows: [string, string][] = [
+    ["Име", lead.name],
+    ["Контакт", lead.contact],
+    ["Тип", label(e.types, lead.type)],
+    ["Размер", label(e.sizes, lead.size)],
+    ["Функции", lead.feats.map((f) => label(e.features, f)).join(", ")],
+    ["Срок", label(e.whens, lead.when)],
+    ["Бюджет", label(e.budgets, lead.budget)],
+    ["Сайт", lead.site],
+    ["Съобщение", lead.note],
+    ["Форма", lead.source === "quick" ? "кратка форма" : "оценител"],
+    ["Език", lead.locale],
+    ["Етикет", lead.tag],
+    ["Изпратено", new Date(lead.at).toLocaleString("bg-BG", { timeZone: "Europe/Sofia" })],
+  ];
+  return rows
+    .filter(([, v]) => v)
+    .map(([k, v]) => `${k}: ${v}`)
+    .join("\n");
+}
+
 export async function POST(req: Request) {
   let b: Body;
   try {
@@ -29,19 +75,22 @@ export async function POST(req: Request) {
   // Honeypot: ботовете попълват скритото поле. Отговаряме „ок“, без да правим нищо.
   if (s(b.company)) return NextResponse.json({ ok: true, delivered: false });
 
-  const locale = s(b.locale, 2);
-  const messages = getDictionary(isLocale(locale) ? locale : "bg").lead;
+  const rawLocale = s(b.locale, 2);
+  const locale: Locale = isLocale(rawLocale) ? rawLocale : "bg";
+  const messages = getDictionary(locale).lead;
 
-  const name = s(b.name, 120);
+  // Името влиза в темата на имейла, затова е на един ред.
+  const name = s(b.name, 120).replace(/\s+/g, " ");
   const contact = s(b.contact, 200);
   const isMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
   const isPhone = (contact.match(/\d/g) || []).length >= 7;
   if (name.length < 2 || (!isMail && !isPhone))
     return NextResponse.json({ ok: false, error: messages.invalidError }, { status: 422 });
 
-  const lead = {
+  const lead: Lead = {
     source: s(b.source, 20) || "estimator",
     tag: tag(b),
+    locale,
     name,
     contact,
     type: s(b.type, 40),
@@ -54,9 +103,7 @@ export async function POST(req: Request) {
     at: new Date().toISOString(),
   };
 
-  const text = Object.entries(lead)
-    .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : v}`)
-    .join("\n");
+  const text = leadText(lead);
 
   let delivered = false;
   try {
@@ -71,6 +118,7 @@ export async function POST(req: Request) {
           subject: `[${lead.tag}] Ново запитване от ${name}`,
           text,
         }),
+        signal: AbortSignal.timeout(DELIVERY_TIMEOUT_MS),
       });
       if (!r.ok) throw new Error(`Resend ${r.status}: ${await r.text()}`);
       delivered = true;
@@ -79,6 +127,7 @@ export async function POST(req: Request) {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ text: `Ново запитване (${lead.tag})\n${text}`, lead }),
+        signal: AbortSignal.timeout(DELIVERY_TIMEOUT_MS),
       });
       if (!r.ok) throw new Error(`Webhook ${r.status}`);
       delivered = true;
